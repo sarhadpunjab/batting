@@ -1,8 +1,8 @@
-'use client';
-import { useMemo } from 'react';
-import { motion, HTMLMotionProps } from 'framer-motion';
+"use client";
+import { useMemo } from "react";
+import { motion, HTMLMotionProps } from "framer-motion";
 
-interface FadeInProps extends HTMLMotionProps<'div'> {
+interface FadeInProps extends HTMLMotionProps<"div"> {
   delay?: number;
   duration?: number;
   x?: number;
@@ -10,10 +10,21 @@ interface FadeInProps extends HTMLMotionProps<'div'> {
   as?: any;
 }
 
-export function FadeIn({ delay = 0, duration = 0.7, x = 0, y = 30, as = "div", children, ...props }: FadeInProps) {
+export function FadeIn({
+  delay = 0,
+  duration = 0.7,
+  x = 0,
+  y = 30,
+  as = "div",
+  children,
+  ...props
+}: FadeInProps) {
   // @ts-ignore
-  const Component = useMemo(() => motion.create ? motion.create(as) : motion(as), [as]);
-  
+  const Component = useMemo(
+    () => (motion.create ? motion.create(as) : motion(as)),
+    [as],
+  );
+
   return (
     <Component
       initial={{ opacity: 0, x, y }}
